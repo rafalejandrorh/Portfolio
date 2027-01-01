@@ -64,8 +64,6 @@ const PROJECTS: Project[] = [
     role: "Implementación de la API de autenticación.",
     outcome:
       "Servicio de autenticación para validar el acceso de aliados externos a los servicios expuestos.",
-    image: "/images/projects/shots_api_auth.png",
-    imageAlt: "Vista de la API de autenticación",
     tags: [DataTechnologies.Laravel, DataTechnologies.PostgreSQL],
   },
   {
@@ -76,8 +74,6 @@ const PROJECTS: Project[] = [
     role: "Implementación de la API Gateway.",
     outcome:
       "Exposición de servicios de consulta a terceros mediante un gateway con control de acceso.",
-    image: "/images/projects/shots_api_gateway.png",
-    imageAlt: "Vista de la API Gateway",
     tags: [DataTechnologies.Laravel, DataTechnologies.PostgreSQL],
   },
   {
@@ -97,7 +93,7 @@ const PROJECTS: Project[] = [
       "La institución necesitaba validar credenciales de forma rápida y verificable.",
     role: "Desarrollo del Sistema Validador de Credenciales.",
     outcome: "Validación de credenciales mediante código QR.",
-    image: "/images/projects/shots_sivac.jpg",
+    image: "/images/projects/shots_sivac.png",
     imageAlt: "Pantalla de verificación de seguridad de SIVAC",
     tags: [DataTechnologies.PHP, DataTechnologies.Laravel, DataTechnologies.PostgreSQL],
   },
