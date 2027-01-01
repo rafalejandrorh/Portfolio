@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import DataProjects from "../data/projects";
 import TagList from "./TagList.astro";
 import LinkButton from "./LinkButton.astro";
@@ -13,9 +14,11 @@ import GitHubIcon from "./icons/GitHub.astro";
         <div class:list={["grid", image ? "lg:grid-cols-[0.9fr_1.1fr]" : ""]}>
           {image && (
             <div class="border-b border-line bg-ink lg:border-b-0 lg:border-r">
-              <img
+              <Image
                 src={image}
                 alt={imageAlt ?? title}
+                widths={[640, 960, 1280]}
+                sizes="(min-width: 1024px) 480px, calc(100vw - 2.5rem)"
                 class="h-56 w-full object-cover object-top lg:h-full"
                 loading="lazy"
               />

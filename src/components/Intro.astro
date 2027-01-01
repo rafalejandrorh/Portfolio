@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import profilePhoto from "../assets/profilePhoto.png";
 import environments from "../data/environments";
 import { buildIntroEmailHref, buildSharedContactLinks } from "../lib/contact";
 import Badge from "./Badge.astro";
@@ -16,12 +18,14 @@ const email = buildIntroEmailHref(environments);
 <div class="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
   <div>
     <div class="mb-6 flex flex-wrap items-center gap-4">
-      <img
+      <Image
         class="size-16 rounded-full object-cover ring-1 ring-line"
-        src="/images/profilePhoto.png"
+        src={profilePhoto}
         alt={`Foto de ${environments.fullNameDeveloper}`}
-        width="64"
-        height="64"
+        width={64}
+        height={64}
+        densities={[1, 2]}
+        priority
       />
       <Badge>Disponible para roles de desarrollo y proyectos de software</Badge>
     </div>

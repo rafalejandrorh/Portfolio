@@ -1,3 +1,6 @@
+import logoCicpc from "../assets/companies/logo_cicpc.png";
+import logoLafe from "../assets/companies/logo_lafe.png";
+import logoSdc from "../assets/companies/logo_sdc.png";
 import DataTechnologies from "./technologies";
 import type { Experience } from "./types";
 
@@ -6,7 +9,7 @@ const EXPERIENCE: Experience[] = [
     date: "Marzo 2025 - Actualidad",
     title: "Coordinador de desarrollo de software",
     company: "Cuerpo de Investigaciones Científicas, Penales y Criminalísticas (CICPC)",
-    imageCompany: "/images/companies/logo_cicpc.png",
+    imageCompany: logoCicpc,
     summary:
       "Coordino el desarrollo de sistemas institucionales y sigo aportando como desarrollador de software en diseño, seguridad y entrega.",
     highlights: [
@@ -73,7 +76,7 @@ const EXPERIENCE: Experience[] = [
     date: "Julio 2024 - Marzo 2025",
     title: "Backend Developer",
     company: "Cuerpo de Investigaciones Científicas, Penales y Criminalísticas (CICPC)",
-    imageCompany: "/images/companies/logo_cicpc.png",
+    imageCompany: logoCicpc,
     summary:
       "Desarrollé el Sistema de Validación Criminalística (SIVACRIM) para almacenar experticias y validar su autenticidad.",
     highlights: [
@@ -92,7 +95,7 @@ const EXPERIENCE: Experience[] = [
     date: "Julio 2022 - Enero 2025",
     title: "Full Stack Developer",
     company: "Simple Data Corp",
-    imageCompany: "/images/companies/logo_sdc.png",
+    imageCompany: logoSdc,
     summary:
       "Desarrollé funcionalidades, servicios e integraciones para aplicaciones del sector telecomunicaciones.",
     highlights: [
@@ -117,7 +120,7 @@ const EXPERIENCE: Experience[] = [
     date: "Enero 2024 - Abril 2024",
     title: "Frontend Web Developer",
     company: "Seguros La Fe, C.A.",
-    imageCompany: "/images/companies/logo_lafe.png",
+    imageCompany: logoLafe,
     summary:
       "Desarrollé la interfaz de FuneAsistencia y participé en la exposición segura de servicios para aliados externos.",
     highlights: [
@@ -138,7 +141,7 @@ const EXPERIENCE: Experience[] = [
     date: "Febrero 2022 - Marzo 2023",
     title: "Backend Developer y monitoreo de aplicaciones",
     company: "Cuerpo de Investigaciones Científicas, Penales y Criminalísticas (CICPC)",
-    imageCompany: "/images/companies/logo_cicpc.png",
+    imageCompany: logoCicpc,
     summary:
       "Construí servicios y sistemas internos, y luego di soporte a ambientes de desarrollo, QA y producción.",
     highlights: [

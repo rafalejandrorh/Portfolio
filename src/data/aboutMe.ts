@@ -1,3 +1,4 @@
+import profilePhoto from "../assets/profilePhoto.png";
 import environments from "./environments";
 
 const ABOUTME = {
@@ -7,7 +8,7 @@ const ABOUTME = {
     "Especialidad en Laravel, Symfony, CodeIgniter, Express y NestJS.",
     "Experiencia en microservicios, seguridad de aplicaciones, Scrum y liderazgo técnico dentro del desarrollo.",
   ],
-  image: "/images/profilePhoto.png",
+  image: profilePhoto,
   imageAlt: `Foto de ${environments.fullNameDeveloper}, Desarrollador de Software`,
 };
 
