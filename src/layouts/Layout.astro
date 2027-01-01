@@ -1,60 +1,107 @@
 ---
-// import fontsource onest from 100 to 900
-import '@fontsource/onest/400.css';
-import '@fontsource/onest/500.css';
-import '@fontsource/onest/600.css';
+import "@fontsource/onest/400.css";
+import "@fontsource/onest/500.css";
+import "@fontsource/onest/600.css";
+import "@fontsource/onest/700.css";
 
-import '/node_modules/flag-icons/css/flag-icons.min.css';
-
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import SITE from "../data/site";
+import environments from "../data/environments";
 
 interface Props {
-	title: string
-	description: string
+  title: string;
+  description: string;
 }
 
 const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE.url).toString();
+const image = new URL("/images/profilePhoto.png", SITE.url).toString();
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: environments.fullNameDeveloper,
+  jobTitle: SITE.jobTitle,
+  url: SITE.url,
+  image,
+  email: environments.email || undefined,
+  sameAs: [
+    environments.userLinkedin
+      ? `https://www.linkedin.com/in/${environments.userLinkedin}`
+      : undefined,
+    environments.userGithub
+      ? `https://github.com/${environments.userGithub}`
+      : undefined,
+  ].filter(Boolean),
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "VE",
+  },
+};
 ---
 
 <!doctype html>
 <html lang="es">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="description" content={description} />
-		<meta name="viewport" content="width=device-width" />
-		<!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> -->
-		<link rel="icon" type="image/jpg" href="/svg/professionalLogo.svg">
-		<meta name="generator" content={Astro.generator} />
-		<title>{title}</title>
-	</head>
-	<body class="">
-		<div class="absolute top-0 z-[-0] min-h-screen w-full bg-[#000000] bg-[radial-gradient(#ffffff33_1px,#00091d_1px)] bg-[size:20px_20px]">
-			<Header />
-			<slot />
-			<Footer />
-		</div>
-	</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/svg/professionalLogo.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="bg-ink text-[#e8edf2] antialiased">
+    <a
+      href="#contenido"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-accent focus:px-3 focus:py-2 focus:text-ink"
+    >
+      Saltar al contenido
+    </a>
+    <Header />
+    <slot />
+    <Footer />
+  </body>
 </html>
+
 <style is:global>
-	:root {
-		color-scheme: light dark;
-	}
+  :root {
+    color-scheme: dark;
+  }
 
-	html {
-		font-family: 'Onest', sans-serif;
-		scroll-behavior: smooth;
-	}
+  html {
+    font-family: "Onest", sans-serif;
+    scroll-behavior: smooth;
+    background: #0b1016;
+  }
 
-	body {
-		display: flex;
-		flex-direction: column;
-		min-height: 100vh;
-	}
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at top, rgba(59, 163, 208, 0.12), transparent 32%),
+      #0b1016;
+  }
 
-	@media (prefers-reduced-motion: reduce) {
-		html {
-			scroll-behavior: auto;
-		}
-	}
+  :focus-visible {
+    outline: 2px solid #5bb8de;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 </style>

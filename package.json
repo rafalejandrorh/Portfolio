@@ -1,7 +1,8 @@
 {
-  "name": "",
+  "name": "rafael-rivero-portfolio",
   "type": "module",
-  "version": "0.0.1",
+  "version": "2.0.0",
+  "description": "Sitio profesional de Rafael Rivero, Desarrollador de Software.",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",

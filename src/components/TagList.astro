@@ -1,0 +1,20 @@
+---
+import type { Technology } from "../data/types";
+
+interface Props {
+  tags: Technology[];
+}
+
+const { tags } = Astro.props;
+---
+
+<ul class="flex flex-wrap gap-2">
+  {
+    tags.map((tag) => (
+      <li class="inline-flex items-center gap-2 rounded-full border border-line bg-white/5 px-3 py-1 text-sm text-[#d5dee6]">
+        <tag.icon class="size-4" />
+        <span>{tag.name}</span>
+      </li>
+    ))
+  }
+</ul>

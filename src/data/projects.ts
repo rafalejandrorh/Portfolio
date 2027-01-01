@@ -1,51 +1,125 @@
-import DataTechnologies from "../data/technologies";
+import DataTechnologies from "./technologies";
+import type { Project } from "./types";
 
-const PROJECTS = [
-    {
-        title: "SIREPOL",
-        company: "Policía del Municipio Cristóbal Rojas",
-        description: "Desarrollo e Implementación de Aplicación Web conocida como Sistema de Reseña Policial (SIREPOL) para el Servicio de Investigación Penal de la Policía, siendo su objetivo principal, la Automatización y Digitalización de los procesos relacionados a la Gestión Policial.",
-        link: "#",
-        github: "https://github.com/rafalejandrorh/SIREPOL",
-        image: "/images/projects/shots_sirepol.png",
-        tags: [DataTechnologies.Laravel, DataTechnologies.Bootstrap, DataTechnologies.JQuery, DataTechnologies.Redis, DataTechnologies.PostgreSQL, DataTechnologies.Grafana]
-    },
-    {
-        title: "FuneAsistencia",
-        company: "Seguros La Fé, C.A",
-        description: "Desarrollo Frontend de una Aplicación Web, teniendo como finalidad la Emisión y Gestión de Pólizas de Previsión Funeraria por parte de la Aseguradora.",
-        link: "#",
-        github: "#",
-        image: "/images/projects/shots_funeasistencia.png",
-        tags: [DataTechnologies.Laravel, DataTechnologies.Bootstrap, DataTechnologies.JQuery, DataTechnologies.CSS, DataTechnologies.Javascript]
-    },
-    {
-        title: "SIIGEAPI",
-        company: "CICPC & Seguros La Fé, C.A",
-        description: "Desarrollo e Implementación de Aplicación Web para Monitoreo y Gestión de una API Gateway y de Autenticación, conocido como Sistema Integrado de Gestión de API´s (SIIGEAPI)",
-        link: "#",
-        github: "#",
-        image: "/images/projects/shots_siigeapi.png",
-        tags: [DataTechnologies.Laravel, DataTechnologies.Bootstrap, DataTechnologies.JQuery, DataTechnologies.PostgreSQL]
-    },
-    {
-        title: "API de Autenticación",
-        company: "Seguros La Fé, C.A",
-        description: "Implementación de una API de Autenticación para validar credenciales de Empresas y Aliados Externos.",
-        link: "#",
-        github: "https://github.com/rafalejandrorh/SIIGEAPI-LaFe",
-        image: "/images/projects/shots_api_auth.png",
-        tags: [DataTechnologies.Laravel, DataTechnologies.PostgreSQL]
-    },
-    {
-        title: "API Gateway",
-        company: "CICPC",
-        description: "Implementación de una API Gateway para Exponer Servicios a Instituciones y Empresas Externas.",
-        link: "#",
-        github: "https://github.com/rafalejandrorh/SIIGEAPI-LaFe",
-        image: "/images/projects/shots_api_gateway.png",
-        tags: [DataTechnologies.Laravel, DataTechnologies.PostgreSQL]
-    }
-]
+const PROJECTS: Project[] = [
+  {
+    title: "SIREPOL",
+    company: "Policía del Municipio Cristóbal Rojas",
+    problem:
+      "La gestión de reseñas policiales dependía de procesos manuales y dificultaba la trazabilidad operativa.",
+    role: "Desarrollo e implementación de la aplicación web, autenticación, reportes e integraciones.",
+    outcome:
+      "Sistema de Reseña Policial con 2FA, generación de PDF, geolocalización, roles, historial y API REST para consumo interno y externo.",
+    image: "/images/projects/shots_sirepol.png",
+    imageAlt: "Pantalla de inicio de sesión de SIREPOL",
+    tags: [
+      DataTechnologies.Laravel,
+      DataTechnologies.Bootstrap,
+      DataTechnologies.JQuery,
+      DataTechnologies.Redis,
+      DataTechnologies.PostgreSQL,
+      DataTechnologies.Grafana,
+    ],
+  },
+  {
+    title: "FuneAsistencia",
+    company: "Seguros La Fe, C.A.",
+    problem:
+      "La aseguradora necesitaba una interfaz clara para emitir y gestionar pólizas de previsión funeraria.",
+    role: "Desarrollo frontend de la aplicación web.",
+    outcome:
+      "Flujo de coberturas y emisión de pólizas disponible para el equipo operativo de la aseguradora.",
+    image: "/images/projects/shots_funeasistencia.png",
+    imageAlt: "Pantalla de coberturas de FuneAsistencia",
+    tags: [
+      DataTechnologies.Laravel,
+      DataTechnologies.Bootstrap,
+      DataTechnologies.JQuery,
+      DataTechnologies.CSS,
+      DataTechnologies.Javascript,
+    ],
+  },
+  {
+    title: "SIIGEAPI",
+    company: "CICPC y Seguros La Fe, C.A.",
+    problem:
+      "Hacía falta un panel para administrar el acceso a APIs, tokens y trazas de consumo.",
+    role: "Desarrollo e implementación del sistema de gestión de APIs.",
+    outcome:
+      "Gestión de tokens, endpoints, roles, historial de sesión y trazabilidad de operaciones sobre la API.",
+    image: "/images/projects/shots_siigeapi.png",
+    imageAlt: "Panel de gestión de tokens de SIIGEAPI",
+    tags: [
+      DataTechnologies.Laravel,
+      DataTechnologies.Bootstrap,
+      DataTechnologies.JQuery,
+      DataTechnologies.PostgreSQL,
+    ],
+  },
+  {
+    title: "API de Autenticación",
+    company: "Seguros La Fe, C.A.",
+    problem:
+      "Empresas y aliados externos necesitaban validar credenciales de forma controlada.",
+    role: "Implementación de la API de autenticación.",
+    outcome:
+      "Servicio de autenticación para validar el acceso de aliados externos a los servicios expuestos.",
+    image: "/images/projects/shots_api_auth.png",
+    imageAlt: "Vista de la API de autenticación",
+    tags: [DataTechnologies.Laravel, DataTechnologies.PostgreSQL],
+  },
+  {
+    title: "API Gateway",
+    company: "CICPC",
+    problem:
+      "Instituciones y empresas externas requerían un punto único y controlado para consultar servicios.",
+    role: "Implementación de la API Gateway.",
+    outcome:
+      "Exposición de servicios de consulta a terceros mediante un gateway con control de acceso.",
+    image: "/images/projects/shots_api_gateway.png",
+    imageAlt: "Vista de la API Gateway",
+    tags: [DataTechnologies.Laravel, DataTechnologies.PostgreSQL],
+  },
+  {
+    title: "SIVACRIM",
+    company: "CICPC",
+    problem:
+      "Las experticias criminalísticas necesitaban un registro digital y una forma de validar su autenticidad.",
+    role: "Desarrollo backend del Sistema de Validación Criminalística.",
+    outcome:
+      "Almacenamiento de experticias y validación de autenticidad mediante código QR.",
+    tags: [DataTechnologies.PHP, DataTechnologies.Laravel, DataTechnologies.PostgreSQL],
+  },
+  {
+    title: "SIVAC",
+    company: "CICPC",
+    problem:
+      "La institución necesitaba validar credenciales de forma rápida y verificable.",
+    role: "Desarrollo del Sistema Validador de Credenciales.",
+    outcome: "Validación de credenciales mediante código QR.",
+    image: "/images/projects/shots_sivac.jpg",
+    imageAlt: "Pantalla de verificación de seguridad de SIVAC",
+    tags: [DataTechnologies.PHP, DataTechnologies.Laravel, DataTechnologies.PostgreSQL],
+  },
+  {
+    title: "SIRDES",
+    company: "CICPC",
+    problem:
+      "Tras el doble terremoto del 24 de junio se requería registrar personas desaparecidas con un sistema dedicado.",
+    role: "Desarrollo del Sistema de Registro de Personas Desaparecidas.",
+    outcome:
+      "Sistema institucional para el registro y seguimiento de personas desaparecidas.",
+    tags: [DataTechnologies.PHP, DataTechnologies.Laravel, DataTechnologies.PostgreSQL],
+  },
+  {
+    title: "SIICOC",
+    company: "CICPC",
+    problem:
+      "La investigación contra organizaciones criminales requería un sistema integrado de apoyo operativo.",
+    role: "Desarrollo backend del Sistema Integrado de Investigación Contra Organizaciones Criminales.",
+    outcome: "Sistema institucional en operación, con soporte posterior en producción.",
+    tags: [DataTechnologies.PHP, DataTechnologies.Laravel, DataTechnologies.PostgreSQL],
+  },
+];
 
 export default PROJECTS;

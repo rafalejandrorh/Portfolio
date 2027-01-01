@@ -1,81 +1,120 @@
 ---
-  import DataNavbar from "../data/navbar";
+import DataNavbar from "../data/navbar";
+import environments from "../data/environments";
+import MenuIcon from "./icons/Menu.astro";
+import CloseIcon from "./icons/Close.astro";
 ---
-<header class="fixed top-0 z-10 flex items-center justify-center w-full mx-auto mt-2">
-    <nav class="flex px-3 text-sm font-medium rounded-full justify-center items-center">
-      <img 
-        class="shadow-lg size-8 mb-1 mt-1" 
-        src="/svg/professionalLogo.svg" 
-        alt="logo"
+
+<header class="sticky top-0 z-40 border-b border-line/80 bg-ink/85 backdrop-blur-md">
+  <div class="mx-auto flex max-w-site items-center justify-between gap-4 px-5 py-4 md:px-8">
+    <a href="/" class="flex items-center gap-3 text-white">
+      <img
+        src="/svg/professionalLogo.svg"
+        alt=""
+        class="size-11"
+        width="44"
+        height="44"
       />
+      <span class="leading-tight">
+        <span class="block text-sm font-semibold">{environments.fullNameDeveloper}</span>
+        <span class="block text-xs text-mist">Desarrollador de Software</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-1 md:flex" aria-label="Principal">
       {
-          DataNavbar.map(({ title, label, url, target, rel }) => (
+        DataNavbar.map(({ title, label, url }) => (
           <a
-              class="relative block px-2 py-2 transition hover:text-green-300/100 dark:hover:text-green-400"
-              aria-label={label}
-              href={url}
-              target={target}
-              rel={rel}
+            class="rounded-full px-3 py-2 text-sm text-mist transition hover:text-white"
+            data-nav-link={label}
+            href={url}
           >
-              {title}
+            {title}
           </a>
-          ))
+        ))
       }
+      <a
+        href="/#contacto"
+        class="ml-2 rounded-full bg-accent px-4 py-2 text-sm font-medium text-ink transition hover:bg-accent-strong"
+      >
+        Hablemos
+      </a>
     </nav>
+
+    <button
+      id="menu-toggle"
+      class="inline-flex size-10 items-center justify-center rounded-full border border-line text-white md:hidden"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Abrir menú"
+    >
+      <MenuIcon class="size-5 menu-open-icon" />
+      <CloseIcon class="hidden size-5 menu-close-icon" />
+    </button>
+  </div>
+
+  <nav
+    id="mobile-menu"
+    class="hidden border-t border-line px-5 py-4 md:hidden"
+    aria-label="Móvil"
+  >
+    <div class="flex flex-col gap-1">
+      {
+        DataNavbar.map(({ title, label, url }) => (
+          <a
+            class="rounded-lg px-3 py-3 text-sm text-mist hover:bg-white/5 hover:text-white"
+            data-nav-link={label}
+            href={url}
+          >
+            {title}
+          </a>
+        ))
+      }
+    </div>
+  </nav>
 </header>
 
 <script>
-    document.addEventListener("astro:page-load", () => {
-      const sections = document.querySelectorAll("section")
-      const navItems = document.querySelectorAll("header nav a")
-  
-      const callback = (entries: any[]) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            navItems.forEach((item) => {
-              if (item.getAttribute("aria-label") == entry.target.id) {
-                item.classList.add("text-green-300/100")
-              } else {
-                item.classList.remove("text-green-300/100")
-              }
-            })
-          }
-        })
-      }
-  
-      const observer = new IntersectionObserver(callback, {
-        root: null,
-        rootMargin: "0px",
-        threshold: 0.3,
-      })
-  
-      sections.forEach((section) => {
-        observer.observe(section)
-      })
-  
-      // Cleanup function
-      document.onvisibilitychange = () => {
-        if (document.visibilityState === "hidden") {
-          observer.disconnect()
-        } else {
-          sections.forEach((section) => {
-            observer.observe(section)
-          })
-        }
-      }
-    })
-  </script>
+  const toggle = document.getElementById("menu-toggle");
+  const menu = document.getElementById("mobile-menu");
+  const openIcon = document.querySelector(".menu-open-icon");
+  const closeIcon = document.querySelector(".menu-close-icon");
 
-<style>
-    nav {
-      animation: nav-shadown 1s linear both;
-      animation-timeline: scroll();
-      animation-range: 0 100px;
-    }
-  
-    @keyframes nav-shadown {
-      to {
-        @apply shadow-lg ring-1 backdrop-blur dark:bg-gray-800/90 bg-white/50 ring-white/10;
-      }
-    }
-  </style>
+  const setMenu = (open: boolean) => {
+    if (!toggle || !menu) return;
+    menu.classList.toggle("hidden", !open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+    openIcon?.classList.toggle("hidden", open);
+    closeIcon?.classList.toggle("hidden", !open);
+  };
+
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    setMenu(open);
+  });
+
+  menu?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMenu(false));
+  });
+
+  const sections = document.querySelectorAll("section[id]");
+  const navItems = document.querySelectorAll("[data-nav-link]");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navItems.forEach((item) => {
+          const active = item.getAttribute("data-nav-link") === entry.target.id;
+          item.classList.toggle("text-white", active);
+          item.classList.toggle("text-mist", !active);
+        });
+      });
+    },
+    { rootMargin: "-30% 0px -55% 0px", threshold: 0.1 }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+</script>

@@ -1,72 +1,109 @@
 ---
 import environments from "../data/environments";
+import Badge from "./Badge.astro";
+import SocialPill from "./SocialPill.astro";
+import LinkedInIcon from "./icons/LinkedIn.astro";
+import GitHubIcon from "./icons/GitHub.astro";
+import GmailIcon from "./icons/Gmail.astro";
+import WhatsAppIcon from "./icons/WhatsApp.astro";
+import TelegramIcon from "./icons/Telegram.astro";
 
-import Badge from '@components/Badge.astro';
-import SocialPill from '@components/SocialPill.astro';
-
-import WhatsAppIcon from '@components/icons/WhatsApp.astro';
-import LinkedInIcon from '@components/icons/LinkedIn.astro';
-import GitHubIcon from '@components/icons/GitHub.astro';
-import GmailIcon from '@components/icons/Gmail.astro';
-import TelegramIcon from '@components/icons/Telegram.astro';
-import ProfessionalLogoIcon from '@components/icons/ProfessionalLogo.astro';
+const linkedin = environments.userLinkedin
+  ? `https://www.linkedin.com/in/${environments.userLinkedin}`
+  : undefined;
+const github = environments.userGithub
+  ? `https://github.com/${environments.userGithub}`
+  : undefined;
+const email = environments.email
+  ? `mailto:${environments.email}?subject=Contacto&body=Hola, ${environments.nameDeveloper}!`
+  : undefined;
+const whatsapp = environments.phoneNumber
+  ? `https://api.whatsapp.com/send?phone=${environments.phoneNumber}&text=Hola,%20${environments.nameDeveloper}!`
+  : undefined;
+const telegram = environments.userTelegram
+  ? `https://t.me/${environments.userTelegram}`
+  : undefined;
 ---
 
-<div class="flex gap-4 mb-4">
+<div class="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+  <div>
+    <div class="mb-6 flex flex-wrap items-center gap-4">
+      <img
+        class="size-16 rounded-full object-cover ring-1 ring-line"
+        src="/images/profilePhoto.png"
+        alt={`Foto de ${environments.fullNameDeveloper}`}
+        width="64"
+        height="64"
+      />
+      <Badge>Disponible para roles de desarrollo y proyectos de software</Badge>
+    </div>
 
-    <!-- <ProfessionalLogoIcon class="rounded-md shadow-lg size-24 mb-2 bg-white"/> -->
-    <img 
-        class="rounded-full shadow-lg size-20 mb-2" 
-        src="/images/profilePhoto.png" 
-        alt="logo"
-    />
+    <p class="mb-3 text-sm font-medium uppercase tracking-[0.18em] text-accent">
+      Desarrollador de Software
+    </p>
+    <h1 class="max-w-3xl text-4xl font-semibold tracking-tight text-white md:text-6xl">
+      {environments.fullNameDeveloper}
+    </h1>
+    <p class="mt-6 max-w-2xl text-lg leading-8 text-mist">
+      Diseño e implemento backends, APIs e integraciones. Trabajo con Express, NestJS,
+      Symfony, Laravel, Vue y Angular para construir software estable, seguro y mantenible.
+    </p>
 
-    <a 
-        href={`https://www.linkedin.com/in/${environments.userLinkedin}`} 
-        target="_blank" 
-        rel="noopener noreferrer"
-        class="flex justify-center items-center">
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="/#servicios"
+        class="rounded-full bg-accent px-5 py-3 text-sm font-medium text-ink transition hover:bg-accent-strong"
+      >
+        Ver servicios
+      </a>
+      <a
+        href="/#contacto"
+        class="rounded-full border border-line px-5 py-3 text-sm font-medium text-white transition hover:border-accent hover:text-accent"
+      >
+        Hablemos
+      </a>
+    </div>
 
-        <Badge> Disponible para trabajar </Badge>
-    </a> 
+    <nav class="mt-8 flex flex-wrap gap-3" aria-label="Redes y contacto">
+      {linkedin && (
+        <SocialPill href={linkedin}>
+          <LinkedInIcon class="size-4" />
+          LinkedIn
+        </SocialPill>
+      )}
+      {github && (
+        <SocialPill href={github}>
+          <GitHubIcon class="size-4" />
+          GitHub
+        </SocialPill>
+      )}
+      {email && (
+        <SocialPill href={email}>
+          <GmailIcon class="size-4" />
+          Email
+        </SocialPill>
+      )}
+      {whatsapp && (
+        <SocialPill href={whatsapp}>
+          <WhatsAppIcon class="size-4" />
+          WhatsApp
+        </SocialPill>
+      )}
+      {telegram && (
+        <SocialPill href={telegram}>
+          <TelegramIcon class="size-4" />
+          Telegram
+        </SocialPill>
+      )}
+    </nav>
+  </div>
+
+  <aside class="rounded-3xl border border-line bg-panel p-6 shadow-panel">
+    <p class="text-sm uppercase tracking-[0.16em] text-mist">Enfoque actual</p>
+    <ul class="mt-5 space-y-4 text-sm leading-6 text-[#d5dee6]">
+      <li>Más de 4 años construyendo backends, APIs e integraciones.</li>
+      <li>PHP con Laravel, Symfony y CodeIgniter. Node.js con Express y NestJS.</li>
+      <li>Arquitectura, seguridad OWASP, Scrum y liderazgo técnico en equipos de desarrollo.</li>
+    </ul>
+  </aside>
 </div>
-
-<h1 class="text-white text-3xl md:text-4xl lg:text-5xl font-bold flex flex-row gap-x-4 pb-6 lg:pb-10">
-    Hey, soy {environments.fullNameDeveloper} 
-    <span class="fi fi-ve"></span>
-</h1>
-
-<p class="text-xl lg:text-2xl text-wrap max-w-[700px]">
-    <span class="">+2 años de experiencia.</span> 
-    <strong>
-        <span class="text-green-300/100">Desarrollador Full-Stack. Especializado en la automatización de procesos.</span>
-    </strong>
-</p>
-
-<nav class="flex gap-4 mt-6 flex-wrap">
-    <SocialPill href={`https://www.linkedin.com/in/${environments.userLinkedin}`}>
-        <LinkedInIcon class="size-4 md:size-6" />
-        LinkedIn
-    </SocialPill>
-
-    <SocialPill href={`https://github.com/${environments.userGithub}`}>
-        <GitHubIcon class="size-4 md:size-6" />
-        GitHub
-    </SocialPill>
-
-    <SocialPill href={`mailto:${environments.email}?subject=Contacto&body=Hola, ${environments.nameDeveloper}!`}>
-        <GmailIcon class="size-4 md:size-6" />
-        Gmail
-    </SocialPill>
-
-    <SocialPill href={`https://api.whatsapp.com/send?phone=${environments.phoneNumber}&text=Hola,%20${environments.nameDeveloper}!`}>
-        <WhatsAppIcon class="size-4 md:size-6" />
-        WhatsApp
-    </SocialPill>
-
-    <SocialPill href={`https://t.me/${environments.userTelegram}`}>
-        <TelegramIcon class="size-4 md:size-6" />
-        Telegram
-    </SocialPill>
-    
-</nav>

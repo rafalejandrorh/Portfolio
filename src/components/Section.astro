@@ -1,7 +1,12 @@
 ---
+interface Props {
+  class?: string;
+  id?: string;
+}
+
 const { class: className, id } = Astro.props;
 ---
 
-<section id={id} class={`${className} w-full lg:w-[740px] mx-auto`}>
-    <slot />
+<section id={id} class:list={["mx-auto w-full max-w-site scroll-mt-24 px-5 py-16 md:px-8 md:py-20", className]}>
+  <slot />
 </section>

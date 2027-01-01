@@ -1,0 +1,64 @@
+---
+import environments from "../data/environments";
+import SocialPill from "./SocialPill.astro";
+import LinkedInIcon from "./icons/LinkedIn.astro";
+import GitHubIcon from "./icons/GitHub.astro";
+import GmailIcon from "./icons/Gmail.astro";
+import WhatsAppIcon from "./icons/WhatsApp.astro";
+import TelegramIcon from "./icons/Telegram.astro";
+
+const linkedin = environments.userLinkedin
+  ? `https://www.linkedin.com/in/${environments.userLinkedin}`
+  : undefined;
+const github = environments.userGithub
+  ? `https://github.com/${environments.userGithub}`
+  : undefined;
+const email = environments.email
+  ? `mailto:${environments.email}?subject=Proyecto%20de%20software&body=Hola,%20${environments.nameDeveloper}!`
+  : undefined;
+const whatsapp = environments.phoneNumber
+  ? `https://api.whatsapp.com/send?phone=${environments.phoneNumber}&text=Hola,%20${environments.nameDeveloper}!`
+  : undefined;
+const telegram = environments.userTelegram
+  ? `https://t.me/${environments.userTelegram}`
+  : undefined;
+---
+
+<div class="rounded-3xl border border-line bg-panel p-6 shadow-panel md:p-8">
+  <p class="max-w-2xl text-base leading-7 text-mist">
+    Si buscas un desarrollador de software para un rol, un sistema nuevo o una integración,
+    escríbeme y conversamos el alcance.
+  </p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    {email && (
+      <SocialPill href={email}>
+        <GmailIcon class="size-4" />
+        {environments.email}
+      </SocialPill>
+    )}
+    {whatsapp && (
+      <SocialPill href={whatsapp}>
+        <WhatsAppIcon class="size-4" />
+        WhatsApp
+      </SocialPill>
+    )}
+    {telegram && (
+      <SocialPill href={telegram}>
+        <TelegramIcon class="size-4" />
+        Telegram
+      </SocialPill>
+    )}
+    {linkedin && (
+      <SocialPill href={linkedin}>
+        <LinkedInIcon class="size-4" />
+        LinkedIn
+      </SocialPill>
+    )}
+    {github && (
+      <SocialPill href={github}>
+        <GitHubIcon class="size-4" />
+        GitHub
+      </SocialPill>
+    )}
+  </div>
+</div>

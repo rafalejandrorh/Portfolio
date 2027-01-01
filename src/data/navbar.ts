@@ -1,29 +1,36 @@
-const NAVBAR = [
+import type { NavItem } from "./types";
+
+const NAVBAR: NavItem[] = [
   {
-    title: "Experiencia Laboral",
+    title: "Servicios",
+    label: "servicios",
+    url: "/#servicios",
+    target: "_self",
+  },
+  {
+    title: "Experiencia",
     label: "experiencia",
-    url: "/#experiencia-laboral",
-    target: "_self"
+    url: "/#experiencia",
+    target: "_self",
   },
   {
     title: "Proyectos",
     label: "proyectos",
     url: "/#proyectos",
-    target: "_self"
+    target: "_self",
   },
   {
     title: "Sobre mí",
     label: "sobre-mi",
     url: "/#sobre-mi",
-    target: "_self"
+    target: "_self",
   },
   {
     title: "Contacto",
     label: "contacto",
-    url: "mailto:rafalejandrorivero@gmail.com?subject=Contacto&body=Hola, Rafael!",
-    target: "_blank",
-    rel: "noopener noreferrer"
-  }
-]
+    url: "/#contacto",
+    target: "_self",
+  },
+];
 
 export default NAVBAR;

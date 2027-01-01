@@ -1,14 +1,14 @@
-import environments from "../data/environments";
+import environments from "./environments";
 
 const ABOUTME = {
-    description: `Me llamo ${environments.fullNameDeveloper}. Cuento con experiencia en el Desarrollo de Aplicaciones Web y API Rest, principalmente en la automatización de procesos. 
-    Actualmente soy 
-    <strong style="color:rgb(134 239 172 / 1);font-weight:400;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;"> 
-        Desarrollador Full-Stack 
-    </strong> 
-    para una Startup importante del sector Telecomunicaciones.`,
-    image: "/images/profilePhoto.png",
-    imageAlt: environments.fullNameDeveloper
+  description: `Me llamo ${environments.fullNameDeveloper} y soy Desarrollador de Software. Diseño e implemento backends, APIs e integraciones para sistemas que necesitan ser estables, seguros y mantenibles. Trabajo principalmente con PHP y Node.js, y en los últimos años también he coordinado equipos, revisado arquitectura y acompañado entregas en producción.`,
+  details: [
+    "Más de 4 años construyendo software para instituciones, aseguradoras y productos transaccionales.",
+    "Especialidad en Laravel, Symfony, CodeIgniter, Express y NestJS.",
+    "Experiencia en microservicios, seguridad de aplicaciones, Scrum y liderazgo técnico dentro del desarrollo.",
+  ],
+  image: "/images/profilePhoto.png",
+  imageAlt: `Foto de ${environments.fullNameDeveloper}, Desarrollador de Software`,
 };
 
 export default ABOUTME;
