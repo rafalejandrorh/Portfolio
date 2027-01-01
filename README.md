@@ -10,14 +10,14 @@ Sitio profesional de Rafael Rivero. Presenta su trayectoria como desarrollador d
 
 ## Requisitos
 
-- Node.js 18 o superior
+- Node.js 22.23.4 o superior
 
 ## Configuración
 
 1. Instala dependencias:
 
 ```sh
-npm install
+yarn install
 ```
 
 2. Copia las variables de entorno:
@@ -39,10 +39,12 @@ cp .env.example .env
 ## Scripts
 
 ```sh
-npm run dev
-npm run build
-npm run preview
+yarn dev
+yarn build
+yarn preview
 ```
+
+El build de producción también necesita Node 22.23.4 o superior en el entorno de despliegue.
 
 El servidor de desarrollo queda disponible en `http://localhost:4321`.
 

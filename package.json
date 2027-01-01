@@ -16,13 +16,16 @@
     "test:all": "yarn test:coverage && yarn build && yarn test:html && yarn test:e2e"
   },
   "dependencies": {
-    "@astrojs/tailwind": "^5.1.0",
     "@fontsource/onest": "^5.0.4",
-    "astro": "^4.13.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.8",
     "flag-icons": "^7.2.3",
-    "tailwindcss": "^3.4.4"
+    "tailwindcss": "^4.3.5"
   },
   "packageManager": "yarn@4.18.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.1",

@@ -1,13 +1,13 @@
 import { defineConfig } from "astro/config";
-
-import tailwind from "@astrojs/tailwind";
+import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   site: "https://portfolio.rafael-riveroh.workers.dev",
-  integrations: [tailwind()],
   vite: {
+    plugins: [tailwindcss()],
     build: {
       assetsInlineLimit: 0,
+      cssTarget: ["chrome111", "edge111", "firefox128", "safari16.4", "ios16.4"],
     },
   },
 });
