@@ -3,6 +3,41 @@ import type { Project } from "./types";
 
 const PROJECTS: Project[] = [
   {
+    title: "API Toolkit Bundle",
+    company: "Desarrollo propio",
+    problem:
+      "Cada API Symfony repetía autenticación, integridad de requests, auditoría y utilidades HTTP.",
+    role: "Diseño e implementación del bundle reutilizable.",
+    outcome:
+      "Infraestructura opt-in para JWT/OAuth, HMAC, rate limit, auditoría, cifrado AES-256-GCM, cache y mensajería.",
+    tags: [
+      DataTechnologies.PHP,
+      DataTechnologies.Symfony,
+      DataTechnologies.Redis,
+      DataTechnologies.RabbitMQ,
+      DataTechnologies.MongoDB,
+      DataTechnologies.PostgreSQL
+    ],
+  },
+  {
+    title: "CI/CD GitFlow",
+    company: "Desarrollo propio",
+    problem:
+      "Las apps Symfony necesitaban un pipeline repetible desde integración hasta producción.",
+    role: "Diseño de plantillas y ejemplos de GitFlow.",
+    outcome:
+      "Pipeline centralizado con GitLab CI, build de imagen, Helm y promoción por ambientes con Argo CD.",
+    github: "https://github.com/rafalejandrorh/ci-templates-example",
+    tags: [
+      DataTechnologies.PHP,
+      DataTechnologies.Symfony,
+      DataTechnologies.GitLab,
+      DataTechnologies.Docker,
+      DataTechnologies.Kubernetes,
+      DataTechnologies.SonarQube,
+    ],
+  },
+  {
     title: "SIREPOL",
     company: "Policía del Municipio Cristóbal Rojas",
     problem:
