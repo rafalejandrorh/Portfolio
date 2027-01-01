@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://willowy-lolly-2f2f71.netlify.app/sitemap.xml
+Sitemap: https://portfolio.rafael-riveroh.workers.dev/sitemap.xml

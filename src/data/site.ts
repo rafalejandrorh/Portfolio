@@ -6,7 +6,7 @@ const SITE = {
     "Desarrollador de Software. Diseño e implemento backends, APIs, integraciones y sistemas web. Disponible para roles de desarrollo y para proyectos de software.",
   jobTitle: "Desarrollador de Software",
   locale: "es_VE",
-  url: "https://willowy-lolly-2f2f71.netlify.app",
+  url: "https://portfolio.rafael-riveroh.workers.dev",
 };
 
 export default SITE;

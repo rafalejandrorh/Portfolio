@@ -82,8 +82,6 @@ const PROJECTS: Project[] = [
     role: "Desarrollo e implementación del sistema de gestión de APIs.",
     outcome:
       "Gestión de tokens, endpoints, roles, historial de sesión y trazabilidad de operaciones sobre la API.",
-    image: "/images/projects/shots_siigeapi.png",
-    imageAlt: "Panel de gestión de tokens de SIIGEAPI",
     tags: [
       DataTechnologies.Laravel,
       DataTechnologies.Bootstrap,

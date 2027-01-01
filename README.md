@@ -50,7 +50,7 @@ El servidor de desarrollo queda disponible en `http://localhost:4321`.
 
 Los textos, experiencia, proyectos y servicios viven en `src/data/`. Las imágenes públicas están en `public/`.
 
-Las capturas de los proyectos se preparan en [Shots](https://shots.so/). Esa página envuelve la captura en un marco de navegador o de pantalla, le pone fondo y exporta el mockup. Los archivos resultantes se guardan en `public/images/projects/` con el prefijo `shots_`, por ejemplo `shots_siigeapi.png`.
+Las capturas de los proyectos se preparan en [Shots](https://shots.so/). Esa página envuelve la captura en un marco de navegador o de pantalla, le pone fondo y exporta el mockup. Los archivos resultantes se guardan en `public/images/projects/` con el prefijo `shots_`, por ejemplo `shots_sirepol.png`.
 
 ## Identidad
 
