@@ -117,6 +117,7 @@ const EXPERIENCE: Experience[] = [
     date: "Enero 2024 - Abril 2024",
     title: "Frontend Web Developer",
     company: "Seguros La Fe, C.A.",
+    imageCompany: "/images/companies/logo_lafe.png",
     summary:
       "Desarrollé la interfaz de FuneAsistencia y participé en la exposición segura de servicios para aliados externos.",
     highlights: [

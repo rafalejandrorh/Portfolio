@@ -84,7 +84,12 @@ const PROJECTS: Project[] = [
     role: "Desarrollo backend del Sistema de Validación Criminalística.",
     outcome:
       "Almacenamiento de experticias y validación de autenticidad mediante código QR.",
-    tags: [DataTechnologies.PHP, DataTechnologies.Laravel, DataTechnologies.PostgreSQL],
+    tags: [
+      DataTechnologies.PHP,
+      DataTechnologies.Laravel,
+      DataTechnologies.JQuery,
+      DataTechnologies.PostgreSQL,
+    ],
   },
   {
     title: "SIVAC",
@@ -95,7 +100,12 @@ const PROJECTS: Project[] = [
     outcome: "Validación de credenciales mediante código QR.",
     image: "/images/projects/shots_sivac.png",
     imageAlt: "Pantalla de verificación de seguridad de SIVAC",
-    tags: [DataTechnologies.PHP, DataTechnologies.Laravel, DataTechnologies.PostgreSQL],
+    tags: [
+      DataTechnologies.Symfony,
+      DataTechnologies.Express,
+      DataTechnologies.Angular,
+      DataTechnologies.MySQL,
+    ],
   },
   {
     title: "SIRDES",
