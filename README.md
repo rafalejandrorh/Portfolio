@@ -48,6 +48,17 @@ El build de producción también necesita Node 22.23.4 o superior en el entorno 
 
 El servidor de desarrollo queda disponible en `http://localhost:4321`.
 
+## Despliegue
+
+El sitio es estático y se publica en Cloudflare Workers como assets desde `dist/`. La configuración vive en `wrangler.jsonc`. No hace falta el adapter `@astrojs/cloudflare`.
+
+```sh
+yarn build
+npx wrangler deploy
+```
+
+Las ramas que no son producción usan `npx wrangler preview`. El bloque `previews` en `wrangler.jsonc` puede estar vacío porque el sitio no tiene bindings distintos para preview.
+
 ## Tests
 
 La suite corre en local con Yarn:
