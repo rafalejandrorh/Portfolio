@@ -45,17 +45,18 @@ describe("generated homepage", () => {
     expect(document.querySelector('meta[property="og:title"]')?.getAttribute("content")).toBe(document.title);
     expect(document.querySelector('meta[property="og:description"]')).toBeTruthy();
     expect(document.querySelector('meta[property="og:url"]')).toBeTruthy();
-    expect(document.querySelector('meta[property="og:image"]')).toBeTruthy();
+    expect(document.querySelector('meta[property="og:image"]')?.getAttribute("content")).toMatch(/^https:\/\//);
     expect(document.querySelector('meta[name="twitter:card"]')?.getAttribute("content")).toBe("summary");
     expect(document.querySelector('meta[name="twitter:title"]')).toBeTruthy();
     expect(document.querySelector('meta[name="twitter:description"]')).toBeTruthy();
-    expect(document.querySelector('meta[name="twitter:image"]')).toBeTruthy();
+    expect(document.querySelector('meta[name="twitter:image"]')?.getAttribute("content")).toMatch(/^https:\/\//);
 
     expect(jsonLdNode?.textContent).toBeTruthy();
     const jsonLd = JSON.parse(jsonLdNode!.textContent!);
     expect(jsonLd["@type"]).toBe("Person");
     expect(jsonLd.jobTitle).toBe("Desarrollador de Software");
     expect(jsonLd.url).toMatch(/^https:\/\//);
+    expect(jsonLd.image).toMatch(/^https:\/\//);
   });
 
   it("renders skip link, sections, projects and experience", () => {
@@ -86,11 +87,27 @@ describe("generated homepage", () => {
       expect(link.getAttribute("rel") ?? "").toContain("noopener");
     }
 
-    for (const image of document.querySelectorAll("img[src]")) {
+    const images = [...document.querySelectorAll("img[src]")];
+    expect(images.length).toBeGreaterThan(0);
+
+    for (const image of images) {
       const src = image.getAttribute("src") ?? "";
       if (!src.startsWith("/")) continue;
       expect(existsSync(distPathFromUrl(src)), src).toBe(true);
+      expect(src.startsWith("/images/"), src).toBe(false);
+
+      const srcset = image.getAttribute("srcset") ?? "";
+      for (const candidate of srcset.split(",")) {
+        const candidateSrc = candidate.trim().split(/\s+/)[0] ?? "";
+        if (!candidateSrc.startsWith("/")) continue;
+        expect(existsSync(distPathFromUrl(candidateSrc)), candidateSrc).toBe(true);
+      }
     }
+
+    const optimizedContentImages = images.filter((image) =>
+      (image.getAttribute("src") ?? "").startsWith("/_astro/")
+    );
+    expect(optimizedContentImages.length).toBeGreaterThan(0);
   });
 });
 

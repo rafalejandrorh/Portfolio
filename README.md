@@ -82,9 +82,9 @@ Los valores dummy de entorno para tests viven en `.env.test`. En CI también se 
 
 ## Contenido
 
-Los textos, experiencia, proyectos y servicios viven en `src/data/`. Las imágenes públicas están en `public/`.
+Los textos, experiencia, proyectos y servicios viven en `src/data/`. Las fotos de contenido viven en `src/assets/` para que Astro las optimice. `public/` queda para SVG, favicon, `robots.txt`, `sitemap.xml` y `_headers`.
 
-Las capturas de los proyectos se preparan en [Shots](https://shots.so/). Esa página envuelve la captura en un marco de navegador o de pantalla, le pone fondo y exporta el mockup. Los archivos resultantes se guardan en `public/images/projects/` con el prefijo `shots_`, por ejemplo `shots_sirepol.png`.
+Las capturas de los proyectos se preparan en [Shots](https://shots.so/). Esa página envuelve la captura en un marco de navegador o de pantalla, le pone fondo y exporta el mockup. Los archivos resultantes se guardan en `src/assets/projects/` con el prefijo `shots_`, por ejemplo `shots_sirepol.png`.
 
 ## Identidad
 

@@ -1,5 +1,6 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import path from "node:path";
+import type { ImageMetadata } from "astro";
 import { describe, expect, it } from "vitest";
 
 import ABOUTME from "../../../src/data/aboutMe";
@@ -14,13 +15,8 @@ import SITE from "../../../src/data/site";
 import TAGS from "../../../src/data/technologies";
 
 const ROOT = path.resolve(".");
-const PUBLIC_DIR = path.join(ROOT, "public");
 const HOME_PAGE = readFileSync(path.join(ROOT, "src/pages/index.astro"), "utf8");
 const SECTION_IDS = ["servicios", "proceso", "experiencia", "proyectos", "sobre-mi", "formacion", "contacto"];
-
-function publicPathFromUrl(url: string) {
-  return path.join(PUBLIC_DIR, url.replace(/^\//, ""));
-}
 
 function expectNonEmpty(value: string, label: string) {
   expect(value.trim().length, label).toBeGreaterThan(0);
@@ -29,6 +25,12 @@ function expectNonEmpty(value: string, label: string) {
 function expectHttpsOrUndefined(url: string | undefined, label: string) {
   if (!url) return;
   expect(url.startsWith("https://"), label).toBe(true);
+}
+
+function expectImageMetadata(image: ImageMetadata, label: string) {
+  expect(image.src, label).toBeTruthy();
+  expect(image.width, label).toBeGreaterThan(0);
+  expect(image.height, label).toBeGreaterThan(0);
 }
 
 describe("site and identity data", () => {
@@ -46,7 +48,7 @@ describe("site and identity data", () => {
     expect(ABOUTME.description).toContain(String(environments.fullNameDeveloper));
     expect(ABOUTME.imageAlt).toContain(String(environments.fullNameDeveloper));
     expect(ABOUTME.details.length).toBeGreaterThan(0);
-    expect(existsSync(publicPathFromUrl(ABOUTME.image))).toBe(true);
+    expectImageMetadata(ABOUTME.image, "about me image");
   });
 });
 
@@ -139,7 +141,7 @@ describe("experience", () => {
       expectHttpsOrUndefined(item.link, item.title);
 
       if (item.imageCompany) {
-        expect(existsSync(publicPathFromUrl(item.imageCompany))).toBe(true);
+        expectImageMetadata(item.imageCompany, `${item.title} logo`);
       }
     }
   });
@@ -161,7 +163,7 @@ describe("projects", () => {
 
       if (project.image) {
         expectNonEmpty(project.imageAlt ?? "", `${project.title} imageAlt`);
-        expect(existsSync(publicPathFromUrl(project.image))).toBe(true);
+        expectImageMetadata(project.image, `${project.title} image`);
       }
 
       for (const repo of project.repos ?? []) {

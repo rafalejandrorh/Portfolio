@@ -1,3 +1,6 @@
+import shotsFuneasistencia from "../assets/projects/shots_funeasistencia.png";
+import shotsSirepol from "../assets/projects/shots_sirepol.png";
+import shotsSivac from "../assets/projects/shots_sivac.png";
 import DataTechnologies from "./technologies";
 import type { Project } from "./types";
 
@@ -77,7 +80,7 @@ const PROJECTS: Project[] = [
     role: "Desarrollo e implementación de la aplicación web, autenticación, reportes e integraciones.",
     outcome:
       "Sistema de Reseña Policial con 2FA, generación de PDF, geolocalización, roles, historial y API REST para consumo interno y externo.",
-    image: "/images/projects/shots_sirepol.png",
+    image: shotsSirepol,
     imageAlt: "Pantalla de inicio de sesión de SIREPOL",
     tags: [
       DataTechnologies.Laravel,
@@ -96,7 +99,7 @@ const PROJECTS: Project[] = [
     role: "Desarrollo frontend de la aplicación web.",
     outcome:
       "Flujo de coberturas y emisión de pólizas disponible para el equipo operativo de la aseguradora.",
-    image: "/images/projects/shots_funeasistencia.png",
+    image: shotsFuneasistencia,
     imageAlt: "Pantalla de coberturas de FuneAsistencia",
     tags: [
       DataTechnologies.Laravel,
@@ -163,7 +166,7 @@ const PROJECTS: Project[] = [
       "La institución necesitaba validar credenciales de forma rápida y verificable.",
     role: "Desarrollo del Sistema Validador de Credenciales.",
     outcome: "Validación de credenciales mediante código QR.",
-    image: "/images/projects/shots_sivac.png",
+    image: shotsSivac,
     imageAlt: "Pantalla de verificación de seguridad de SIVAC",
     tags: [
       DataTechnologies.Symfony,

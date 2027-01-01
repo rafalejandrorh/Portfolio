@@ -1,3 +1,5 @@
+import type { ImageMetadata } from "astro";
+
 export type Technology = {
   name: string;
   class: string;
@@ -16,7 +18,7 @@ export type Experience = {
   date: string;
   title: string;
   company: string;
-  imageCompany?: string;
+  imageCompany?: ImageMetadata;
   summary: string;
   highlights: string[];
   link?: string;
@@ -39,7 +41,7 @@ export type Project = {
   problem: string;
   role: string;
   outcome: string;
-  image?: string;
+  image?: ImageMetadata;
   imageAlt?: string;
   github?: string;
   repos?: ProjectRepo[];
