@@ -25,6 +25,7 @@ import TailwindIcon from "../components/icons/Tailwind.astro";
 import SonarQubeIcon from "../components/icons/SonarQube.astro";
 import CodeIgniterIcon from "../components/icons/CodeIgniter.astro";
 import MongoDBIcon from "../components/icons/MongoDB.astro";
+import FlutterIcon from "../components/icons/Flutter.astro";
 import type { Technology } from "./types";
 
 const TAGS = {
@@ -55,6 +56,7 @@ const TAGS = {
   SonarQube: { name: "SonarQube", class: "", icon: SonarQubeIcon },
   CodeIgniter: { name: "CodeIgniter", class: "", icon: CodeIgniterIcon },
   MongoDB: { name: "MongoDB", class: "", icon: MongoDBIcon },
+  Flutter: { name: "Flutter", class: "", icon: FlutterIcon },
 } satisfies Record<string, Technology>;
 
 export default TAGS;

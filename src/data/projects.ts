@@ -3,6 +3,38 @@ import type { Project } from "./types";
 
 const PROJECTS: Project[] = [
   {
+    title: "Server-Driven UI",
+    company: "Proyecto personal",
+    problem:
+      "Cambiar pantallas móviles suele exigir un nuevo release. Hacía falta un contrato para que el backend describiera la UI y el cliente la renderizara.",
+    role: "Diseño e implementación de las dos librerías y de la demo que las integra.",
+    outcome:
+      "Un backend PHP puede emitir pantallas y una app Flutter puede pintarlas. Cada librería se puede adoptar sola; la demo muestra el flujo completo con autenticación, pantallas y acciones.",
+    parts: [
+      {
+        name: "SDUI-Core",
+        summary:
+          "Builders PHP que emiten JSON Stac. No depende de Laravel, Symfony ni del cliente Flutter.",
+      },
+      {
+        name: "Flutter-SDUI",
+        summary:
+          "Cliente sdui_client que carga, cachea y pinta pantallas Stac. No genera el JSON; el host aporta autenticación y navegación.",
+      },
+      {
+        name: "SDUI-Demo",
+        summary:
+          "Host Laravel y app Flutter. Integra las dos librerías para mostrar el flujo de punta a punta.",
+      },
+    ],
+    repos: [
+      { label: "SDUI-Core", href: "https://github.com/rafalejandrorh/SDUI-Core" },
+      { label: "Flutter-SDUI", href: "https://github.com/rafalejandrorh/Flutter-SDUI" },
+      { label: "SDUI-Demo", href: "https://github.com/rafalejandrorh/SDUI-Demo" },
+    ],
+    tags: [DataTechnologies.PHP, DataTechnologies.Laravel, DataTechnologies.Flutter],
+  },
+  {
     title: "API Toolkit Bundle",
     company: "Desarrollo propio",
     problem:

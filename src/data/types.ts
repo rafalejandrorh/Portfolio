@@ -23,6 +23,16 @@ export type Experience = {
   tags: Technology[];
 };
 
+export type ProjectPart = {
+  name: string;
+  summary: string;
+};
+
+export type ProjectRepo = {
+  label: string;
+  href: string;
+};
+
 export type Project = {
   title: string;
   company: string;
@@ -32,6 +42,8 @@ export type Project = {
   image?: string;
   imageAlt?: string;
   github?: string;
+  repos?: ProjectRepo[];
+  parts?: ProjectPart[];
   link?: string;
   tags: Technology[];
 };

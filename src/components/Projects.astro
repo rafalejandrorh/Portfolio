@@ -8,7 +8,7 @@ import GitHubIcon from "./icons/GitHub.astro";
 
 <div class="grid gap-6">
   {
-    DataProjects.map(({ title, company, problem, role, outcome, image, imageAlt, github, link, tags }) => (
+    DataProjects.map(({ title, company, problem, role, outcome, image, imageAlt, github, repos, parts, link, tags }) => (
       <article class="overflow-hidden rounded-3xl border border-line bg-panel shadow-panel">
         <div class:list={["grid", image ? "lg:grid-cols-[0.9fr_1.1fr]" : ""]}>
           {image && (
@@ -37,11 +37,26 @@ import GitHubIcon from "./icons/GitHub.astro";
                 <dt class="font-medium text-white">Resultado</dt>
                 <dd class="mt-1 text-mist">{outcome}</dd>
               </div>
+              {parts && parts.length > 0 && (
+                <div>
+                  <dt class="font-medium text-white">Piezas independientes</dt>
+                  <dd class="mt-2">
+                    <ul class="space-y-2">
+                      {parts.map((part) => (
+                        <li class="text-mist">
+                          <span class="font-medium text-white">{part.name}.</span>{" "}
+                          {part.summary}
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              )}
             </dl>
             <div class="mt-5">
               <TagList tags={tags} />
             </div>
-            {(github || link) && (
+            {(github || (repos && repos.length > 0) || link) && (
               <footer class="mt-6 flex flex-wrap gap-3">
                 {github && (
                   <LinkButton href={github}>
@@ -49,6 +64,12 @@ import GitHubIcon from "./icons/GitHub.astro";
                     Código fuente
                   </LinkButton>
                 )}
+                {repos?.map((repo) => (
+                  <LinkButton href={repo.href}>
+                    <GitHubIcon class="size-4" />
+                    {repo.label}
+                  </LinkButton>
+                ))}
                 {link && (
                   <LinkButton href={link}>
                     <LinkIcon class="size-4" />
