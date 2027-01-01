@@ -57,6 +57,8 @@ yarn build
 npx wrangler deploy
 ```
 
+Las ramas que no son producción usan `npx wrangler preview`. El bloque `previews` en `wrangler.jsonc` puede estar vacío porque el sitio no tiene bindings distintos para preview.
+
 ## Tests
 
 La suite corre en local con Yarn:
