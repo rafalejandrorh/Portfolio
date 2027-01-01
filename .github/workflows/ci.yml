@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      APPLICATION_VERSION: "2.0.0"
+      FULL_NAME_DEVELOPER: Test Developer
+      NAME_DEVELOPER: Test
+      USER_LINKEDIN: test-linkedin
+      USER_GITHUB: test-github
+      USER_TELEGRAM: test-telegram
+      PHONE_NUMBER: "584120000000"
+      EMAIL: test@example.com
+      GITHUB_REPOSITORY: https://github.com/example/portfolio
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Enable Yarn
+        run: corepack enable
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+
+      - name: Install dependencies
+        run: yarn install --immutable
+
+      - name: Unit tests and coverage
+        run: yarn test:coverage
+
+      - name: Build
+        run: yarn build
+
+      - name: HTML contracts
+        run: yarn test:html
+
+      - name: Install Playwright Chromium
+        run: yarn playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: yarn test:e2e
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage
+          if-no-files-found: ignore
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report
+          if-no-files-found: ignore

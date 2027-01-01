@@ -46,6 +46,27 @@ npm run preview
 
 El servidor de desarrollo queda disponible en `http://localhost:4321`.
 
+## Tests
+
+La suite corre en local con Yarn:
+
+```sh
+yarn test
+yarn test:coverage
+yarn build
+yarn test:html
+yarn test:e2e
+yarn test:all
+```
+
+- `yarn test` ejecuta los tests unitarios con Vitest.
+- `yarn test:coverage` exige al menos 90% de cobertura en líneas, statements, funciones y ramas del código JS/TS.
+- `yarn test:html` valida el HTML y las cabeceras generadas en `dist/` después de `yarn build`.
+- `yarn test:e2e` abre Chromium con Playwright contra `astro preview`.
+- `yarn test:all` ejecuta cobertura, build, contratos HTML y E2E.
+
+Los valores dummy de entorno para tests viven en `.env.test`. En CI también se inyectan como variables de entorno.
+
 ## Contenido
 
 Los textos, experiencia, proyectos y servicios viven en `src/data/`. Las imágenes públicas están en `public/`.

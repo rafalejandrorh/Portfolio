@@ -1,5 +1,6 @@
 ---
 import environments from "../data/environments";
+import { buildIntroEmailHref, buildSharedContactLinks } from "../lib/contact";
 import Badge from "./Badge.astro";
 import SocialPill from "./SocialPill.astro";
 import LinkedInIcon from "./icons/LinkedIn.astro";
@@ -8,21 +9,8 @@ import GmailIcon from "./icons/Gmail.astro";
 import WhatsAppIcon from "./icons/WhatsApp.astro";
 import TelegramIcon from "./icons/Telegram.astro";
 
-const linkedin = environments.userLinkedin
-  ? `https://www.linkedin.com/in/${environments.userLinkedin}`
-  : undefined;
-const github = environments.userGithub
-  ? `https://github.com/${environments.userGithub}`
-  : undefined;
-const email = environments.email
-  ? `mailto:${environments.email}?subject=Contacto&body=Hola, ${environments.nameDeveloper}!`
-  : undefined;
-const whatsapp = environments.phoneNumber
-  ? `https://api.whatsapp.com/send?phone=${environments.phoneNumber}&text=Hola,%20${environments.nameDeveloper}!`
-  : undefined;
-const telegram = environments.userTelegram
-  ? `https://t.me/${environments.userTelegram}`
-  : undefined;
+const { linkedin, github, whatsapp, telegram } = buildSharedContactLinks(environments);
+const email = buildIntroEmailHref(environments);
 ---
 
 <div class="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">

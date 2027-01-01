@@ -8,7 +8,12 @@
     "start": "astro dev",
     "build": "astro build && node scripts/generate-headers.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "vitest run --config vitest.config.ts",
+    "test:coverage": "vitest run --config vitest.config.ts --coverage",
+    "test:html": "vitest run --config vitest.html.config.ts",
+    "test:e2e": "playwright test",
+    "test:all": "yarn test:coverage && yarn build && yarn test:html && yarn test:e2e"
   },
   "dependencies": {
     "@astrojs/tailwind": "^5.1.0",
@@ -17,5 +22,12 @@
     "flag-icons": "^7.2.3",
     "tailwindcss": "^3.4.4"
   },
-  "packageManager": "yarn@4.18.1"
+  "packageManager": "yarn@4.18.1",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@vitest/coverage-v8": "^3.2.4",
+    "jsdom": "^31.3.0",
+    "vitest": "^3.2.4"
+  }
 }

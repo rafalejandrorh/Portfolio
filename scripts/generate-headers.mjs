@@ -1,13 +1,12 @@
 import { createHash } from "node:crypto";
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
-const DIST_DIR = path.resolve("dist");
-const HEADERS_PATH = path.join(DIST_DIR, "_headers");
-const HASH_PLACEHOLDER = "__CSP_SCRIPT_HASHES__";
+export const HASH_PLACEHOLDER = "__CSP_SCRIPT_HASHES__";
 const SCRIPT_TAG = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
 
-async function collectHtmlFiles(dir) {
+export async function collectHtmlFiles(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   const files = [];
 
@@ -25,15 +24,15 @@ async function collectHtmlFiles(dir) {
   return files;
 }
 
-function hasSrcAttribute(attrs) {
+export function hasSrcAttribute(attrs) {
   return /(?:^|\s)src\s*=/.test(attrs);
 }
 
-function hashInlineScript(contents) {
+export function hashInlineScript(contents) {
   return createHash("sha256").update(contents, "utf8").digest("base64");
 }
 
-function collectInlineScriptHashes(html) {
+export function collectInlineScriptHashes(html) {
   const hashes = [];
 
   for (const match of html.matchAll(SCRIPT_TAG)) {
@@ -46,21 +45,22 @@ function collectInlineScriptHashes(html) {
   return hashes;
 }
 
-async function main() {
+export async function generateCspHeaders({ distDir = path.resolve("dist") } = {}) {
+  const headersPath = path.join(distDir, "_headers");
   let headers;
   try {
-    headers = await readFile(HEADERS_PATH, "utf8");
+    headers = await readFile(headersPath, "utf8");
   } catch {
-    throw new Error(`Missing ${HEADERS_PATH}. Astro must copy public/_headers into dist/.`);
+    throw new Error(`Missing ${headersPath}. Astro must copy public/_headers into dist/.`);
   }
 
   if (!headers.includes(HASH_PLACEHOLDER)) {
-    throw new Error(`Missing ${HASH_PLACEHOLDER} in ${HEADERS_PATH}.`);
+    throw new Error(`Missing ${HASH_PLACEHOLDER} in ${headersPath}.`);
   }
 
-  const htmlFiles = await collectHtmlFiles(DIST_DIR);
+  const htmlFiles = await collectHtmlFiles(distDir);
   if (htmlFiles.length === 0) {
-    throw new Error(`No HTML files found in ${DIST_DIR}.`);
+    throw new Error(`No HTML files found in ${distDir}.`);
   }
 
   const hashes = [];
@@ -83,22 +83,30 @@ async function main() {
   }
 
   if (headers.includes(HASH_PLACEHOLDER)) {
-    throw new Error(`Failed to replace ${HASH_PLACEHOLDER} in ${HEADERS_PATH}.`);
+    throw new Error(`Failed to replace ${HASH_PLACEHOLDER} in ${headersPath}.`);
   }
 
   if (inlineScriptCount > 0 && !hashes.every((hash) => headers.includes(hash))) {
     throw new Error("Generated CSP hashes were not written to dist/_headers.");
   }
 
-  await writeFile(HEADERS_PATH, headers);
+  await writeFile(headersPath, headers);
   console.log(
     inlineScriptCount === 0
       ? "CSP: no inline scripts; script-src remains 'self'."
       : `CSP: wrote ${inlineScriptCount} inline script hash(es) to dist/_headers.`
   );
+
+  return { headers, hashes };
 }
 
-main().catch((error) => {
-  console.error(error instanceof Error ? error.message : error);
-  process.exit(1);
-});
+const invokedDirectly =
+  Boolean(process.argv[1]) &&
+  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+
+if (invokedDirectly) {
+  generateCspHeaders().catch((error) => {
+    console.error(error instanceof Error ? error.message : error);
+    process.exit(1);
+  });
+}

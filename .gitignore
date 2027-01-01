@@ -26,3 +26,10 @@ pnpm-debug.log*
 
 .vscode/
 BACKLOG.md
+
+# tests
+coverage/
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
